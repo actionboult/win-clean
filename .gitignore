@@ -1,0 +1,17 @@
+# Runtime backups and logs generated on a user's machine
+backups/
+logs/
+*.log
+*.reg.bak
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Python test cache
+__pycache__/
+*.pyc
+.pytest_cache/

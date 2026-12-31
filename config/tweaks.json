@@ -1,0 +1,611 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "description": "Declarative, reversible Windows telemetry, ad-reduction, and performance configuration for win-clean.",
+  "profiles": {
+    "safe": "Low-risk privacy trackers, ads, silent app installs, and safe temp cleanup.",
+    "balanced": "Everything in safe, plus disabling Edge background boost, Start web/Bing search, Widgets, Copilot/Recall policies, and non-essential tasks.",
+    "performance": "Everything in balanced, plus snappier shell timings, background app limits, and deeper cache cleanup."
+  },
+  "registry": [
+    {
+      "id": "telemetry-allow-policy",
+      "category": "telemetry",
+      "description": "Set Windows diagnostic data policy to the lowest level allowed by edition (0 on Enterprise/Edu, 1 enforced on Home/Pro).",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "name": "AllowTelemetry",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "telemetry-allow-legacy",
+      "category": "telemetry",
+      "description": "Align legacy DataCollection policy path to minimum diagnostic level.",
+      "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+      "name": "AllowTelemetry",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "telemetry-feedback-notifications",
+      "category": "telemetry",
+      "description": "Suppress Windows feedback prompts and notifications.",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "name": "DoNotShowFeedbackNotifications",
+      "type": "DWord",
+      "value": 1,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "telemetry-siuf-frequency",
+      "category": "telemetry",
+      "description": "Set user feedback prompt frequency (SIUF) to Never.",
+      "path": "HKCU:\\Software\\Microsoft\\Siuf\\Rules",
+      "name": "NumberOfSIUFInPeriod",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "privacy-advertising-id",
+      "category": "telemetry",
+      "description": "Disable Windows Advertising ID used by apps for ad tracking.",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+      "name": "Enabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "privacy-tailored-experiences",
+      "category": "telemetry",
+      "description": "Disable tailored experiences based on diagnostic data.",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+      "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "privacy-ink-personalization",
+      "category": "telemetry",
+      "description": "Restrict implicit inking data collection.",
+      "path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+      "name": "RestrictImplicitInkCollection",
+      "type": "DWord",
+      "value": 1,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "privacy-text-personalization",
+      "category": "telemetry",
+      "description": "Restrict implicit typing data collection.",
+      "path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+      "name": "RestrictImplicitTextCollection",
+      "type": "DWord",
+      "value": 1,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "privacy-typing-policy",
+      "category": "telemetry",
+      "description": "Decline cloud typing/inking personalization privacy policy.",
+      "path": "HKCU:\\Software\\Microsoft\\Personalization\\Settings",
+      "name": "AcceptedPrivacyPolicy",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "privacy-online-speech",
+      "category": "telemetry",
+      "description": "Disable online speech recognition data sharing.",
+      "path": "HKCU:\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+      "name": "HasAccepted",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "privacy-publish-activities",
+      "category": "telemetry",
+      "description": "Stop publishing user activity history to Activity Feed.",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+      "name": "PublishUserActivities",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "privacy-upload-activities",
+      "category": "telemetry",
+      "description": "Stop uploading user activity history to Microsoft cloud.",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+      "name": "UploadUserActivities",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "telemetry-wer-disabled",
+      "category": "telemetry",
+      "description": "Disable Windows Error Reporting telemetry uploads.",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+      "name": "Disabled",
+      "type": "DWord",
+      "value": 1,
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "ads-consumer-features",
+      "category": "ads",
+      "description": "Stop Windows from automatically downloading promoted consumer apps.",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+      "name": "DisableWindowsConsumerFeatures",
+      "type": "DWord",
+      "value": 1,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "ads-start-suggestions",
+      "category": "ads",
+      "description": "Disable suggested/promoted apps in the Start menu.",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "name": "SubscribedContent-338388Enabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "ads-tips-tricks",
+      "category": "ads",
+      "description": "Disable Windows tips, tricks, and promotional suggestions.",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "name": "SubscribedContent-338389Enabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "ads-welcome-experience",
+      "category": "ads",
+      "description": "Disable post-update 'Welcome experience' promotional pop-ups.",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "name": "SubscribedContent-310093Enabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "ads-silent-apps",
+      "category": "ads",
+      "description": "Prevent silent background installation of sponsored apps.",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "name": "SilentInstalledAppsEnabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "ads-soft-landing",
+      "category": "ads",
+      "description": "Disable soft-landing promotional notifications.",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "name": "SoftLandingEnabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "ads-explorer-sync-providers",
+      "category": "ads",
+      "description": "Hide OneDrive/Microsoft 365 promotional banners inside File Explorer.",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "name": "ShowSyncProviderNotifications",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "ads-lockscreen-overlay",
+      "category": "ads",
+      "description": "Disable fun facts, tips, and ads on the lock screen.",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "name": "RotatingLockScreenOverlayEnabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "shell-disable-search-suggestions",
+      "category": "shell",
+      "description": "Disable web search box suggestions in Start menu and Explorer.",
+      "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "name": "DisableSearchBoxSuggestions",
+      "type": "DWord",
+      "value": 1,
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "shell-disable-bing-search",
+      "category": "shell",
+      "description": "Disable Bing web results inside Start menu search for faster local search.",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+      "name": "BingSearchEnabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "shell-disable-widgets",
+      "category": "shell",
+      "description": "Disable taskbar Widgets / News and Interests feed to save RAM and CPU.",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+      "name": "AllowNewsAndInterests",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "shell-disable-copilot",
+      "category": "shell",
+      "description": "Disable Windows Copilot integration via policy.",
+      "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+      "name": "TurnOffWindowsCopilot",
+      "type": "DWord",
+      "value": 1,
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "shell-disable-recall",
+      "category": "shell",
+      "description": "Disable Windows Recall AI snapshot data analysis via policy.",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "name": "DisableAIDataAnalysis",
+      "type": "DWord",
+      "value": 1,
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "edge-disable-startup-boost",
+      "category": "edge",
+      "description": "Prevent Microsoft Edge from preloading in the background at Windows startup.",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "name": "StartupBoostEnabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "edge-disable-background-mode",
+      "category": "edge",
+      "description": "Stop Edge extensions and processes from staying alive after closing the browser.",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "name": "BackgroundModeEnabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "edge-disable-diagnostic-data",
+      "category": "edge",
+      "description": "Turn off Edge diagnostic data reporting policy.",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "name": "DiagnosticData",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "edge-disable-personalization-reporting",
+      "category": "edge",
+      "description": "Stop Edge from reporting browsing history for ad/news personalization.",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "name": "PersonalizationReportingEnabled",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "perf-delivery-opt-http-only",
+      "category": "performance",
+      "description": "Disable peer-to-peer Windows Update upload sharing (use direct HTTP download only).",
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+      "name": "DODownloadMode",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "perf-menu-show-delay",
+      "category": "performance",
+      "description": "Reduce classic context-menu hover delay from 400ms to 100ms for snappier feel.",
+      "path": "HKCU:\\Control Panel\\Desktop",
+      "name": "MenuShowDelay",
+      "type": "String",
+      "value": "100",
+      "risk": "low",
+      "profiles": ["performance"]
+    },
+    {
+      "id": "perf-startup-delay-zero",
+      "category": "performance",
+      "description": "Remove Explorer's artificial delay when launching startup applications.",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+      "name": "StartupDelayInMSec",
+      "type": "DWord",
+      "value": 0,
+      "risk": "low",
+      "profiles": ["performance"]
+    },
+    {
+      "id": "perf-disable-uwp-background",
+      "category": "performance",
+      "description": "Prevent legacy UWP apps from running silently in the background (primarily Windows 10).",
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+      "name": "GlobalUserDisabled",
+      "type": "DWord",
+      "value": 1,
+      "risk": "medium",
+      "profiles": ["performance"]
+    }
+  ],
+  "services": [
+    {
+      "id": "svc-diagtrack",
+      "name": "DiagTrack",
+      "displayName": "Connected User Experiences and Telemetry",
+      "description": "Primary Microsoft telemetry collection service.",
+      "startupType": "Disabled",
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "svc-dmwappush",
+      "name": "dmwappushservice",
+      "displayName": "WAP Push Message Routing Service",
+      "description": "Used for telemetry routing and mobile device push messages.",
+      "startupType": "Disabled",
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "svc-retaildemo",
+      "name": "RetailDemo",
+      "displayName": "Retail Demo Service",
+      "description": "Used only on store display units.",
+      "startupType": "Disabled",
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "svc-wersvc",
+      "name": "WerSvc",
+      "displayName": "Windows Error Reporting Service",
+      "description": "Set to Manual to stop idle background error reporting while keeping on-demand support.",
+      "startupType": "Manual",
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "svc-mapsbroker",
+      "name": "MapsBroker",
+      "displayName": "Downloaded Maps Manager",
+      "description": "Background offline maps updater (unnecessary if you do not use Windows Maps).",
+      "startupType": "Disabled",
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "svc-fax",
+      "name": "Fax",
+      "displayName": "Fax Service",
+      "description": "Legacy fax sending/receiving service.",
+      "startupType": "Disabled",
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "svc-sysmain",
+      "name": "SysMain",
+      "displayName": "SysMain (Superfetch)",
+      "description": "Preloads apps into RAM. Setting to Manual can reduce background disk churn on SSDs; re-enable if you use an HDD.",
+      "startupType": "Manual",
+      "risk": "medium",
+      "profiles": ["performance"]
+    }
+  ],
+  "scheduledTasks": [
+    {
+      "id": "task-compat-appraiser",
+      "path": "\\Microsoft\\Windows\\Application Experience\\",
+      "name": "Microsoft Compatibility Appraiser",
+      "description": "Periodically scans system software and sends compatibility telemetry to Microsoft.",
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "task-program-data-updater",
+      "path": "\\Microsoft\\Windows\\Application Experience\\",
+      "name": "ProgramDataUpdater",
+      "description": "Collects program usage telemetry for Windows compatibility database.",
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "task-autochk-proxy",
+      "path": "\\Microsoft\\Windows\\Autochk\\",
+      "name": "Proxy",
+      "description": "Collects and uploads SQM telemetry data.",
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "task-ceip-consolidator",
+      "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+      "name": "Consolidator",
+      "description": "Customer Experience Improvement Program (CEIP) data uploader.",
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "task-ceip-usb",
+      "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+      "name": "UsbCeip",
+      "description": "Collects USB device usage statistics for CEIP.",
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "task-disk-diag-collector",
+      "path": "\\Microsoft\\Windows\\DiskDiagnostic\\",
+      "name": "Microsoft-Windows-DiskDiagnosticDataCollector",
+      "description": "Reports disk diagnostic telemetry data to Microsoft.",
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "task-feedback-dmclient",
+      "path": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+      "name": "DmClient",
+      "description": "Downloads feedback prompt rules and uploads feedback telemetry.",
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "task-feedback-dmclient-scenario",
+      "path": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+      "name": "DmClientOnScenarioDownload",
+      "description": "Scenario-triggered feedback telemetry client.",
+      "risk": "low",
+      "profiles": ["safe", "balanced", "performance"]
+    },
+    {
+      "id": "task-startup-app",
+      "path": "\\Microsoft\\Windows\\Application Experience\\",
+      "name": "StartupAppTask",
+      "description": "Scans startup entries for telemetry reporting.",
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "task-wer-queue",
+      "path": "\\Microsoft\\Windows\\Windows Error Reporting\\",
+      "name": "QueueReporting",
+      "description": "Scheduled upload of queued Windows error reports.",
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "task-maps-update",
+      "path": "\\Microsoft\\Windows\\Maps\\",
+      "name": "MapsUpdateTask",
+      "description": "Checks for offline Windows Maps updates in the background.",
+      "risk": "low",
+      "profiles": ["balanced", "performance"]
+    },
+    {
+      "id": "task-power-analyze",
+      "path": "\\Microsoft\\Windows\\Power Efficiency Diagnostics\\",
+      "name": "AnalyzeSystem",
+      "description": "Runs scheduled power-efficiency diagnostics.",
+      "risk": "low",
+      "profiles": ["performance"]
+    }
+  ],
+  "appxPackages": [
+    {
+      "id": "appx-clipchamp",
+      "pattern": "Clipchamp.Clipchamp",
+      "description": "Microsoft Clipchamp video editor."
+    },
+    {
+      "id": "appx-bing-news",
+      "pattern": "Microsoft.BingNews",
+      "description": "Microsoft News app."
+    },
+    {
+      "id": "appx-bing-weather",
+      "pattern": "Microsoft.BingWeather",
+      "description": "MSN Weather app."
+    },
+    {
+      "id": "appx-solitaire",
+      "pattern": "Microsoft.MicrosoftSolitaireCollection",
+      "description": "Microsoft Solitaire Collection (contains ads)."
+    },
+    {
+      "id": "appx-feedback-hub",
+      "pattern": "Microsoft.WindowsFeedbackHub",
+      "description": "Feedback Hub telemetry app."
+    },
+    {
+      "id": "appx-tips",
+      "pattern": "Microsoft.Getstarted",
+      "description": "Microsoft Tips / Get Started."
+    },
+    {
+      "id": "appx-gethelp",
+      "pattern": "Microsoft.GetHelp",
+      "description": "Microsoft Get Help."
+    },
+    {
+      "id": "appx-officehub",
+      "pattern": "Microsoft.MicrosoftOfficeHub",
+      "description": "Microsoft 365 promotional hub launcher."
+    },
+    {
+      "id": "appx-todos",
+      "pattern": "Microsoft.Todos",
+      "description": "Microsoft To Do."
+    },
+    {
+      "id": "appx-movies",
+      "pattern": "Microsoft.ZuneVideo",
+      "description": "Movies & TV promotional player."
+    },
+    {
+      "id": "appx-people",
+      "pattern": "Microsoft.People",
+      "description": "Microsoft People legacy contacts app."
+    },
+    {
+      "id": "appx-maps",
+      "pattern": "Microsoft.WindowsMaps",
+      "description": "Windows Maps app."
+    }
+  ]
+}
