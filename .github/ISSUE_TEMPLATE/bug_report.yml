@@ -1,0 +1,46 @@
+name: Bug report
+description: Report an issue, error, or unexpected behavior in win-clean.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please include the relevant lines from `logs/win-clean-*.log` if available.
+  - type: dropdown
+    id: windows-version
+    attributes:
+      label: Windows Version
+      options:
+        - Windows 11 (24H2)
+        - Windows 11 (23H2 or earlier)
+        - Windows 10 (22H2)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Profile Used
+      options:
+        - safe
+        - balanced
+        - performance
+        - Restore / Undo
+        - Optional AppX removal
+        - Status / Startup Audit (read-only)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: Paste any error lines from the console or `logs/win-clean-*.log`.
+      render: shell

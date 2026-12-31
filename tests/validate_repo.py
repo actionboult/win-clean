@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -13,16 +14,23 @@ CONFIG_PATH = REPO_ROOT / "config" / "tweaks.json"
 
 REQUIRED_FILES = [
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
     "CONTRIBUTING.md",
     "SECURITY.md",
     ".gitignore",
     "win-clean.bat",
+    "assets/banner.svg",
+    "assets/workflow.svg",
     "config/tweaks.json",
     "src/WinClean.Common.psm1",
     "src/Invoke-WinClean.ps1",
     "src/Restore-Defaults.ps1",
     ".github/workflows/ci.yml",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/tweak_request.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
 ]
 
 VALID_PROFILES = {"safe", "balanced", "performance"}
@@ -233,11 +241,27 @@ def validate_powershell_files(errors: list[str]) -> None:
                 fail(f"Exported functions not defined in module: {sorted(missing)}", errors)
 
 
+def validate_svgs(errors: list[str]) -> None:
+    svg_files = sorted((REPO_ROOT / "assets").glob("*.svg"))
+    if not svg_files:
+        fail("No SVG assets found in assets/", errors)
+        return
+    for svg in svg_files:
+        try:
+            root = ET.fromstring(svg.read_text(encoding="utf-8"))
+        except ET.ParseError as exc:
+            fail(f"{svg.relative_to(REPO_ROOT)}: invalid XML ({exc})", errors)
+            continue
+        if not root.tag.endswith("svg"):
+            fail(f"{svg.relative_to(REPO_ROOT)}: root element is not <svg>", errors)
+
+
 def main() -> int:
     errors: list[str] = []
     validate_required_files(errors)
     validate_config(errors)
     validate_powershell_files(errors)
+    validate_svgs(errors)
 
     if errors:
         print("VALIDATION FAILED:")

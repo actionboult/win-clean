@@ -1,0 +1,45 @@
+name: Suggest a safe tweak
+description: Propose a new reversible telemetry, ad-reduction, or performance tweak for config/tweaks.json.
+title: "[Tweak]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        All tweaks in `win-clean` must be **safe**, **reversible**, and **must not** affect Windows Defender, Firewall, core Windows Update, networking, audio, or Microsoft Store.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Tweak Category
+      options:
+        - Registry policy
+        - Windows Service
+        - Scheduled Task
+        - Optional AppX bloat app
+        - Cleanup target
+    validations:
+      required: true
+  - type: dropdown
+    id: suggested-profile
+    attributes:
+      label: Suggested Profile
+      options:
+        - safe
+        - balanced
+        - performance
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Exact path / name / value
+      description: Provide the exact registry path + value, service name, scheduled task path, or AppX package name.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: What does it do and are there any trade-offs?
+      description: Explain the benefit (privacy, RAM, CPU, disk, ads) and any known side effects.
+    validations:
+      required: true

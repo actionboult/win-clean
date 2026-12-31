@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="win-clean banner: Safe, Reversible, Auditable Windows Privacy and Speedup">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1d"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0c1b2a"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="18%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="88%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1198" height="338" rx="22" ry="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="340" fill="url(#bgGrad)"/>
+    <rect width="1200" height="340" fill="url(#grid)"/>
+    <rect width="1200" height="340" fill="url(#glowLeft)"/>
+    <rect width="1200" height="340" fill="url(#glowRight)"/>
+
+    <!-- Top accent strip -->
+    <rect x="0" y="0" width="1200" height="4" fill="url(#accentGrad)"/>
+
+    <!-- Shield / Window Emblem -->
+    <g transform="translate(88, 92)">
+      <rect x="0" y="0" width="156" height="156" rx="34" fill="#111c33" stroke="url(#accentGrad)" stroke-width="2.5"/>
+      <!-- Minimal shield shape -->
+      <path d="M78 28 L120 44 V78 C120 105 101 124 78 134 C55 124 36 105 36 78 V44 Z"
+            fill="#0b1220" stroke="url(#accentGrad)" stroke-width="3" stroke-linejoin="round"/>
+      <!-- 2x2 clean pane accent inside shield -->
+      <rect x="57" y="57" width="18" height="18" rx="3" fill="#38bdf8" fill-opacity="0.92"/>
+      <rect x="81" y="57" width="18" height="18" rx="3" fill="#34d399" fill-opacity="0.92"/>
+      <rect x="57" y="81" width="18" height="18" rx="3" fill="#38bdf8" fill-opacity="0.45"/>
+      <path d="M84 90 L89 95 L98 84" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Title and Tagline -->
+    <g transform="translate(284, 134)" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif">
+      <text x="0" y="0" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#f8fafc">win-clean</text>
+      <text x="2" y="42" font-size="24" font-weight="500" fill="#cbd5e1">Strip Windows trackers, ads &amp; bloat — keep everything else safe.</text>
+
+      <!-- Pill tags -->
+      <g transform="translate(2, 68)">
+        <rect x="0" y="0" width="146" height="34" rx="17" fill="#0c2a3f" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1"/>
+        <text x="73" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="#7dd3fc">100% Reversible</text>
+
+        <rect x="160" y="0" width="146" height="34" rx="17" fill="#0a2e25" stroke="#34d399" stroke-opacity="0.55" stroke-width="1"/>
+        <text x="233" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="#6ee7b7">Defender-Safe</text>
+
+        <rect x="320" y="0" width="150" height="34" rx="17" fill="#172033" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1"/>
+        <text x="395" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="#e2e8f0">Dry-Run First</text>
+
+        <rect x="484" y="0" width="174" height="34" rx="17" fill="#172033" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1"/>
+        <text x="571" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="#e2e8f0">Declarative JSON</text>
+      </g>
+    </g>
+
+    <!-- Right subtle stats panel -->
+    <g transform="translate(972, 74)" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif">
+      <rect x="0" y="0" width="160" height="192" rx="16" fill="#0b1220" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+      <text x="22" y="34" font-size="11" font-weight="700" letter-spacing="1.2" fill="#64748b">CURATED RULES</text>
+      <text x="22" y="68" font-size="26" font-weight="800" fill="#38bdf8">34</text>
+      <text x="64" y="66" font-size="13" fill="#cbd5e1">Registry</text>
+      <text x="22" y="102" font-size="26" font-weight="800" fill="#34d399">12</text>
+      <text x="64" y="100" font-size="13" fill="#cbd5e1">Tasks</text>
+      <text x="22" y="136" font-size="26" font-weight="800" fill="#7dd3fc">7</text>
+      <text x="64" y="134" font-size="13" fill="#cbd5e1">Services</text>
+      <text x="22" y="170" font-size="26" font-weight="800" fill="#a7f3d0">12</text>
+      <text x="64" y="168" font-size="13" fill="#cbd5e1">Opt-in Apps</text>
+    </g>
+  </g>
+
+  <!-- Outer border -->
+  <rect x="1" y="1" width="1198" height="338" rx="22" ry="22" fill="none" stroke="#1e293b" stroke-width="2"/>
+</svg>

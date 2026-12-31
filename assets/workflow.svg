@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 210" width="1160" height="210" role="img" aria-label="win-clean 4-step workflow diagram">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111a2e"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="1158" height="208" rx="18" fill="url(#cardBg)" stroke="#1e293b" stroke-width="2"/>
+
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif">
+    <!-- Step 1 -->
+    <g transform="translate(28, 30)">
+      <rect width="244" height="150" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+      <rect x="18" y="18" width="52" height="24" rx="12" fill="#0c2a3f" stroke="#38bdf8" stroke-opacity="0.6"/>
+      <text x="44" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">STEP 1</text>
+      <text x="18" y="72" font-size="18" font-weight="700" fill="#f8fafc">Safety Net First</text>
+      <text x="18" y="97" font-size="13" fill="#94a3b8">Creates a System Restore Point</text>
+      <text x="18" y="116" font-size="13" fill="#94a3b8">and saves original values to</text>
+      <text x="18" y="135" font-size="12.5" font-weight="600" fill="#38bdf8">backups/backup-*.json</text>
+    </g>
+
+    <!-- Arrow 1 -->
+    <path d="M282 105 H304 M298 98 L306 105 L298 112" fill="none" stroke="url(#arrowGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Step 2 -->
+    <g transform="translate(316, 30)">
+      <rect width="244" height="150" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+      <rect x="18" y="18" width="52" height="24" rx="12" fill="#0c2a3f" stroke="#38bdf8" stroke-opacity="0.6"/>
+      <text x="44" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">STEP 2</text>
+      <text x="18" y="72" font-size="18" font-weight="700" fill="#f8fafc">Read Declarative Rules</text>
+      <text x="18" y="97" font-size="13" fill="#94a3b8">Loads safe, balanced, or</text>
+      <text x="18" y="116" font-size="13" fill="#94a3b8">performance profile from</text>
+      <text x="18" y="135" font-size="12.5" font-weight="600" fill="#38bdf8">config/tweaks.json</text>
+    </g>
+
+    <!-- Arrow 2 -->
+    <path d="M570 105 H592 M586 98 L594 105 L586 112" fill="none" stroke="url(#arrowGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Step 3 -->
+    <g transform="translate(604, 30)">
+      <rect width="244" height="150" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+      <rect x="18" y="18" width="52" height="24" rx="12" fill="#0a2e25" stroke="#34d399" stroke-opacity="0.6"/>
+      <text x="44" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7">STEP 3</text>
+      <text x="18" y="72" font-size="18" font-weight="700" fill="#f8fafc">Clean &amp; Optimize</text>
+      <text x="18" y="97" font-size="13" fill="#94a3b8">Disables telemetry, ads &amp;</text>
+      <text x="18" y="116" font-size="13" fill="#94a3b8">background tasks; clears temp</text>
+      <text x="18" y="135" font-size="12.5" font-weight="600" fill="#34d399">Defender &amp; Store untouched</text>
+    </g>
+
+    <!-- Arrow 3 -->
+    <path d="M858 105 H880 M874 98 L882 105 L874 112" fill="none" stroke="url(#arrowGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Step 4 -->
+    <g transform="translate(892, 30)">
+      <rect width="240" height="150" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+      <rect x="18" y="18" width="52" height="24" rx="12" fill="#0a2e25" stroke="#34d399" stroke-opacity="0.6"/>
+      <text x="44" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7">STEP 4</text>
+      <text x="18" y="72" font-size="18" font-weight="700" fill="#f8fafc">Verify or Rollback</text>
+      <text x="18" y="97" font-size="13" fill="#94a3b8">Logs every action. Undo any</text>
+      <text x="18" y="116" font-size="13" fill="#94a3b8">time in one command with</text>
+      <text x="18" y="135" font-size="12.5" font-weight="600" fill="#34d399">Restore-Defaults.ps1</text>
+    </g>
+  </g>
+</svg>
