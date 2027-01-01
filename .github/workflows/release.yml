@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-release:
+    name: Package & publish ZIP release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run validator before releasing
+        run: python3 tests/validate_repo.py
+
+      - name: Build clean release ZIP
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          git archive --format=zip --prefix="win-clean-${TAG}/" -o "win-clean-${TAG}.zip" HEAD
+          ls -lh "win-clean-${TAG}.zip"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          cat > /tmp/release-notes.md <<EOF
+          ### Ready-to-Run Package
+          Download **\`win-clean-${TAG}.zip\`**, extract it, and double-click **\`win-clean.bat\`**.
+
+          - **Preview first:** choose \`[1] Preview Safe cleanup (Dry Run)\` before making changes.
+          - **Reversible:** automatic JSON backup under \`backups/\` + optional System Restore Point.
+          - **Defender-safe:** Windows Defender, Firewall, core Windows Update, and Store are untouched.
+          EOF
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "win-clean-${TAG}.zip" --clobber
+          else
+            gh release create "${TAG}" "win-clean-${TAG}.zip" --title "win-clean ${TAG}" --latest --notes-file /tmp/release-notes.md
+          fi
