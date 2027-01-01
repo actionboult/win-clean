@@ -5,12 +5,12 @@
 <br />
 
 <p>
+  <a href="https://github.com/actionboult/win-clean/releases/latest"><img src="https://img.shields.io/github/v/release/actionboult/win-clean?style=for-the-badge&color=34D399&label=Release" alt="Latest Release" /></a>
   <a href="https://github.com/actionboult/win-clean/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/actionboult/win-clean/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI" alt="CI Status" /></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 and 11" />
   <img src="https://img.shields.io/badge/PowerShell-5.1%2B-38BDF8?style=for-the-badge&logo=powershell&logoColor=0B1220" alt="PowerShell 5.1+" />
-  <img src="https://img.shields.io/badge/License-MIT-34D399?style=for-the-badge" alt="MIT License" />
   <img src="https://img.shields.io/badge/Reversible-100%25-10B981?style=for-the-badge" alt="100% Reversible" />
-  <img src="https://img.shields.io/badge/External%20Binaries-Zero-1E293B?style=for-the-badge" alt="Zero External Binaries" />
+  <img src="https://img.shields.io/badge/License-MIT-1E293B?style=for-the-badge" alt="MIT License" />
 </p>
 
 <p>
@@ -19,6 +19,13 @@
 </p>
 
 <p>
+  <a href="https://github.com/actionboult/win-clean/releases/latest/download/win-clean-v1.0.0.zip"><img src="https://img.shields.io/badge/%E2%AC%87%20Download%20win--clean-v1.0.0%20(.zip)-0078D4?style=for-the-badge" alt="Download win-clean v1.0.0 ZIP" /></a>
+  &nbsp;
+  <a href="https://github.com/actionboult/win-clean/releases/latest"><img src="https://img.shields.io/badge/All%20Releases-GitHub-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="View Releases" /></a>
+</p>
+
+<p>
+  <a href="#download">Download</a> &nbsp;&bull;&nbsp;
   <a href="#how-it-works">How It Works</a> &nbsp;&bull;&nbsp;
   <a href="#profiles">Profiles</a> &nbsp;&bull;&nbsp;
   <a href="#quick-start">Quick Start</a> &nbsp;&bull;&nbsp;
@@ -28,6 +35,17 @@
 </p>
 
 </div>
+
+---
+
+## Download
+
+Grab the ready-to-run package from [**GitHub Releases**](https://github.com/actionboult/win-clean/releases/latest) — no installation or compiling needed:
+
+| Package | Link | Notes |
+| :--- | :--- | :--- |
+| **Ready-to-run ZIP (`v1.0.0`)** | [`win-clean-v1.0.0.zip`](https://github.com/actionboult/win-clean/releases/latest/download/win-clean-v1.0.0.zip) | Extract and double-click **`win-clean.bat`** |
+| **Latest `main` branch** | [`Source ZIP`](https://github.com/actionboult/win-clean/archive/refs/heads/main.zip) | Always reflects newest commits |
 
 ---
 
